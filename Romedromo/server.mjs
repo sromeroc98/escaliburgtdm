@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 const scrypt=promisify(scryptCb),root=resolve(fileURLToPath(new URL('.',import.meta.url))),usersFile=resolve(root,'users.json');
 const users=JSON.parse(await readFile(usersFile,'utf8'));
 const sessions=new Map(),attempts=new Map(),production=process.env.NODE_ENV==='production';
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 function headers(res){res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');res.setHeader('Content-Security-Policy',"default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'");if(production)res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains');}
 function send(res,status,data,type='application/json; charset=utf-8'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store'});res.end(type.startsWith('application/json')?JSON.stringify(data):data)}
 function cookie(req,name){return (req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||''}
@@ -41,7 +40,7 @@ const server=createServer(async(req,res)=>{headers(res);const url=new URL(req.ur
   if(url.pathname.startsWith('/api/'))return send(res,404,{error:'No encontrado'});
   if(url.pathname!=='/'&&url.pathname!=='/index.html')return send(res,404,{error:'No encontrado'});
   const file=resolve(root,'index.html');
-  const content=await readFile(file);return send(res,200,content.toString('utf8'),mime[extname(file)]||'application/octet-stream');
+  const content=await readFile(file);return send(res,200,content.toString('utf8'),'text/html; charset=utf-8');
  }catch(e){if(e.message==='large')return send(res,413,{error:'Solicitud demasiado grande'});if(e instanceof SyntaxError)return send(res,400,{error:'Formato inválido'});console.error('request failed:',e.message);return send(res,500,{error:'Error interno'})}
 });
 const port=Number(process.env.PORT)||3000;server.listen(port,'0.0.0.0',()=>console.log('Excalibur escuchando en el puerto '+port));
