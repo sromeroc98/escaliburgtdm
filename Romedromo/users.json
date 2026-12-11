@@ -1,0 +1,20 @@
+{
+  "dueno": {
+    "role": "owner",
+    "name": "Diego Ramírez",
+    "salt": "643f6918a36a631a90e2de3f6f0ccb9d",
+    "hash": "fc99c20075e3842e1440c8e07170f457c2836d471dd7eddb78262bc340c6fe32ea5962b9c5ccbfeda5b9ee8e45a1e87c7c9d2cb488f81ae641c42f317002a895"
+  },
+  "ventas": {
+    "role": "sales",
+    "name": "Laura Gómez",
+    "salt": "beda6675b81fe54d87a82e053b5ec0f6",
+    "hash": "1280fb0acd9edbb93b930f9b285c870d6c5f29208664dd52f45f415f74624feeec803580f71e096fa653a0376a1a670447f8484e7ad825ae76d23ce42861a065"
+  },
+  "taller": {
+    "role": "shop",
+    "name": "Andrés Castaño",
+    "salt": "40a5df684511a6264bf5543ffa5251c0",
+    "hash": "eee84620281a1a702de73370091f7f888b800ad05f9fd0439c8b9e792e6eec41b28040a5e54d43a5faf7d776122ffceda9b6c7f15b39c3467689fb305a55df1b"
+  }
+}
